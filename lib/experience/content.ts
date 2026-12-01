@@ -1,0 +1,62 @@
+export type Lang = 'fr' | 'en';
+export type ProductId = 'portal' | 'fresques' | 'magic-mirror';
+export const productIds: ProductId[] = ['portal','fresques','magic-mirror'];
+export const isLang = (v: string): v is Lang => v === 'fr' || v === 'en';
+export const isProduct = (v: string): v is ProductId => productIds.includes(v as ProductId);
+export const origin = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
+export const copy = {
+ fr: {
+  experiences:'Les expériences', about:'Le trio', contact:'Organiser un événement', discover:'Découvrir l’expérience', back:'Toutes les expériences',
+  eyebrow:'ART · INTELLIGENCE ARTIFICIELLE · PARTICIPATION', title:'L’art se vit.', titleItalic:'Ensemble.',
+  intro:'Trois façons de faire entrer vos invités dans l’œuvre. Des expériences imaginées par Obvious, à vivre lors de vos événements.',
+  scroll:'Explorer les expériences', selected:'Trois expériences, une autre rencontre avec l’art.',
+  selectedIntro:'Un mot devient un paysage. Un geste rejoint une œuvre. Un reflet ouvre un autre monde. À chaque fois, vos invités font partie de la création.',
+  chapter:'L’expérience', custom:'Un univers à votre image.', journey:'Du premier geste à l’expérience.',
+  planTitle:'Votre événement.\nNotre terrain de création.', planIntro:'Agences, marques, entreprises et institutions culturelles : construisons une expérience qui trouve sa place dans votre événement.',
+  steps:[['Choisir une expérience','Portal, une fresque, un miroir — ou plusieurs expériences qui se répondent.'],['Dessiner votre univers','Nous échangeons sur vos envies, votre public, le lieu et la direction artistique.'],['Faire place à l’expérience','Nous définissons ensemble le dispositif et les conditions de son accueil.']],
+  aboutLabel:'IMAGINÉ PAR OBVIOUS', aboutTitle:'L’art comme point\nde rencontre.', aboutText:'Obvious est un trio d’artistes qui explore l’intelligence artificielle comme outil de création. Avec Obvious Experiences, cette recherche devient une invitation : entrer dans l’œuvre, la transformer et la vivre ensemble.', aboutLink:'Découvrir le trio',
+  ctaTitle:'Et si votre prochain\névénement faisait œuvre ?', ctaBody:'Racontez-nous votre projet. Nous imaginerons la suite ensemble.',
+  footer:'Des expériences artistiques à vivre ensemble.', privacy:'Confidentialité', pause:'Mettre la vidéo en pause', play:'Lire la vidéo', illustration:'ILLUSTRATION CONCEPTUELLE · NON FILMÉE',
+  request:'Parlons de votre événement.', requestIntro:'Quelques questions pour imaginer la bonne expérience. Votre demande sera étudiée par notre équipe ; elle ne constitue pas une réservation confirmée.',
+ },
+ en: {
+  experiences:'Experiences', about:'The trio', contact:'Plan an event', discover:'Explore the experience', back:'All experiences',
+  eyebrow:'ART · ARTIFICIAL INTELLIGENCE · PARTICIPATION', title:'Art comes alive.', titleItalic:'Together.',
+  intro:'Three ways to bring your guests into the artwork. Experiences imagined by Obvious, made for your events.',
+  scroll:'Explore the experiences', selected:'Three experiences. A new encounter with art.',
+  selectedIntro:'A word becomes a landscape. A gesture joins an artwork. A reflection opens another world. Each time, your guests become part of the creation.',
+  chapter:'The experience', custom:'A world shaped around you.', journey:'From the first gesture to the experience.',
+  planTitle:'Your event.\nOur creative playground.', planIntro:'Agencies, brands, companies and cultural institutions: let’s create an experience that belongs at your event.',
+  steps:[['Choose an experience','Portal, a mural, a mirror — or several experiences in dialogue.'],['Shape your world','We discuss your ideas, audience, venue and artistic direction.'],['Make room for the experience','Together, we define the installation and the conditions for hosting it.']],
+  aboutLabel:'IMAGINED BY OBVIOUS', aboutTitle:'Art as a place\nto meet.', aboutText:'Obvious is a trio of artists exploring artificial intelligence as a creative tool. With Obvious Experiences, this research becomes an invitation: step into the artwork, transform it and experience it together.', aboutLink:'Meet the trio',
+  ctaTitle:'What if your next event\nbecame a work of art?', ctaBody:'Tell us about your project. We’ll imagine what comes next, together.',
+  footer:'Artistic experiences to share.', privacy:'Privacy', pause:'Pause video', play:'Play video', illustration:'CONCEPT ILLUSTRATION · NOT LIVE FOOTAGE',
+  request:'Let’s talk about your event.', requestIntro:'A few questions to imagine the right experience. Our team will review your enquiry; it is not a confirmed booking.',
+ }
+};
+export const products = {
+ portal: {
+  number:'01', name:{fr:'Portal',en:'Portal'}, category:{fr:'LES MOTS DEVIENNENT DES MONDES',en:'WORDS BECOME WORLDS'}, image:'/media/portal-poster.jpg', video:'/media/portal-hero.mp4',
+  headline:{fr:'Vous l’imaginez.\nL’œuvre prend vie.',en:'You imagine it.\nThe artwork comes alive.'},
+  description:{fr:'Quelques mots suffisent pour ouvrir un ailleurs. Écrits ou prononcés, ils nourrissent un flux d’images générées en temps réel. Vos invités donnent une direction ; l’œuvre poursuit son voyage.',en:'A few words open a door to somewhere else. Written or spoken, they feed a stream of images generated in real time. Your guests set a direction; the artwork continues its journey.'},
+  short:{fr:'Des mots aux images. Une œuvre vivante, guidée par vos invités.',en:'From words to images. A living artwork, guided by your guests.'},
+  journey:{fr:[['Exprimer une idée','Un invité parle dans le micro ou écrit sur son téléphone via la webapp, selon le mode choisi.'],['Voir l’œuvre se transformer','Les mots deviennent la matière d’une vidéo générée en temps réel.'],['Poursuivre le voyage','Les contributions font évoluer l’univers visuel au fil de l’événement.']],en:[['Share an idea','A guest speaks into the microphone or types in the phone web app, depending on the chosen mode.'],['Watch the artwork transform','Words become the material of a video generated in real time.'],['Continue the journey','Contributions shape the visual world throughout the event.']]},
+  custom:{fr:'Direction artistique, mode d’interaction et scénographie : nous construisons avec vous la place de Portal dans votre événement.',en:'Artistic direction, interaction and scenography: we work with you to shape Portal’s place within your event.'}
+ },
+ fresques: {
+  number:'02',name:{fr:'Fresques collaboratives',en:'Collaborative murals'},category:{fr:'UNE ŒUVRE, TOUTES VOS IMAGINATIONS',en:'ONE ARTWORK, MANY IMAGINATIONS'},image:'/media/collaborative-mural.webp',video:'/media/collaborative-mural.mp4',
+  headline:{fr:'Chacun contribue.\nL’œuvre nous rassemble.',en:'Everyone contributes.\nArt brings us together.'},
+  description:{fr:'Une image commune, une multitude d’imaginaires. Les participants apportent leur contribution à une fresque qui se construit collectivement. Une façon de faire dialoguer les idées et de leur donner une forme partagée.',en:'One shared image, many imaginations. Participants contribute to a mural built collectively. A way to bring ideas into dialogue and give them a shared form.'},
+  short:{fr:'Les imaginaires se rencontrent et composent une œuvre collective.',en:'Imaginations meet and compose a collective artwork.'},
+  journey:{fr:[['Découvrir un univers','Une direction artistique commune donne le point de départ.'],['Apporter sa contribution','Chaque participant prend part à la création de la fresque.'],['Voir l’œuvre commune apparaître','Les contributions composent une œuvre à découvrir ensemble.']],en:[['Discover a world','A shared artistic direction provides the starting point.'],['Add a contribution','Each participant takes part in creating the mural.'],['See the shared artwork emerge','Contributions form an artwork to discover together.']]},
+  custom:{fr:'Une thématique et une direction artistique pensées pour votre événement. Nous précisons ensemble le parcours de participation et la présentation de l’œuvre.',en:'A theme and artistic direction designed for your event. Together, we define how guests participate and how the artwork is presented.'}
+ },
+ 'magic-mirror': {
+  number:'03',name:{fr:'Magic Mirror',en:'Magic Mirror'},category:{fr:'LE REFLET DE TOUS LES POSSIBLES',en:'A REFLECTION OF WHAT COULD BE'},image:'',video:'',
+  headline:{fr:'C’est vous.\nEt déjà quelqu’un d’autre.',en:'It’s you.\nAnd someone entirely new.'},
+  description:{fr:'Face à l’écran, votre reflet devient un terrain d’imagination. Décrivez une transformation ou choisissez parmi les univers proposés : votre image se réinvente sous vos yeux.',en:'In front of the screen, your reflection becomes a space for imagination. Describe a transformation or choose from the available worlds: watch your image reinvent itself.'},
+  short:{fr:'Un écran, votre reflet et une infinité d’idées pour le transformer.',en:'A screen, your reflection and endless ideas to transform it.'},
+  journey:{fr:[['Se placer face à l’écran','Le participant découvre son image dans le dispositif.'],['Choisir sa transformation','Un prompt ou une proposition donne une nouvelle direction au reflet.'],['Se découvrir autrement','L’image transformée invite à explorer d’autres personnages et univers.']],en:[['Stand in front of the screen','The participant sees their image in the installation.'],['Choose a transformation','A prompt or a suggested world gives the reflection a new direction.'],['See yourself differently','The transformed image invites you to explore other characters and worlds.']]},
+  custom:{fr:'Des transformations sur mesure, adaptées au thème de votre événement ou à l’identité de votre marque. Nous imaginons les univers et leur mise en scène avec vous.',en:'Bespoke transformations tailored to your event’s theme or brand identity. We imagine the worlds and their staging with you.'}
+ }
+};
