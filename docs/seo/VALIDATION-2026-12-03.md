@@ -40,3 +40,14 @@ Déploiement production précédent : https://obvious-experiences-4uft9lr2p-obvi
 En cas de régression, restaurer ce déploiement via Vercel Rollback. Cela ne remet pas automatiquement l’ancienne version Sites en accès public et ne retire pas le domaine www.
 
 Les captures et rapports Lighthouse locaux sont dans output/seo/ (non versionnés). Le tableau J+30/J+60/J+90, le panel des 20 questions et les liens à préparer se trouvent dans FOLLOW-UP.md.
+
+## Publication vérifiée
+
+Code : e3eac2a, poussé sur obvioussss/obviousexperiences (main).
+Preview : https://obvious-experiences-6de3ceewd-obvious-art-projects.vercel.app — build Ready, accès anonyme redirigé vers la connexion Vercel. Le contrôle visuel du contenu a été fait sur le même code en build local production ; la protection Vercel n’a pas été contournée.
+Production : https://obvious-experiences.com — déploiement dpl_Dh2NnKcCQtLQ6LakfGy1ABWL4qud, Ready.
+
+Contrôle navigateur en ligne sans JavaScript : home FR/EN, produits, guides et trio accessibles, titres descriptifs, langue et canonical corrects, aucun noindex observé sur les pages contrôlées. /robots.txt et /sitemap.xml répondent 200.
+Redirections observées : www → domaine nu (308, chemin et paramètres conservés), obvious-experiences.vercel.app → domaine nu (308), / → /fr (308).
+
+La publication technique est effectuée. La soumission propriétaire Google/Bing, la mesure d’indexation et la confirmation de l’isolement de l’ancien Sites restent ouvertes ; elles ne sont pas déclarées réussies.
