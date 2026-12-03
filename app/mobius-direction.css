@@ -145,7 +145,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .site-header.home-navigation{position:absolute;top:0;left:0;right:0;z-index:10;background:transparent;color:#fff;mix-blend-mode:difference;pointer-events:none}
 .home-navigation nav{pointer-events:auto}.home-navigation .nav-contact,.home-navigation .language{border-color:#fff}.home-navigation .nav-contact:hover{color:#ddd}
 .home-navigation:has(details[open]){mix-blend-mode:normal;color:#111}.home-navigation:has(details[open]) .language{border-color:#aaa}
-.shader-hero{height:100svh;min-height:650px;max-height:1180px}
+/* Keep the ink surface full-height on tall desktops, including browser zoom-out. */
+.shader-hero{height:100svh;min-height:650px;max-height:none}
 .shader-heading{top:calc(80px + clamp(58px,11svh,120px))}.shader-instructions{top:114px}
 @media(max-width:650px){.shader-hero{height:100svh;min-height:632px}.shader-heading{top:148px}.shader-instructions{top:102px}}
 .home-navigation:has(details[open]) summary,.home-navigation:has(details[open]) .language{background:var(--bg);box-shadow:0 0 0 8px var(--bg)}
