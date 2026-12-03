@@ -1,0 +1,3 @@
+import {faq,guides} from '@/lib/experience/editorial';
+import type {Lang,ProductId} from '@/lib/experience/content';
+export default function ProductFAQ({lang,product}:{lang:Lang;product:ProductId}){return <section className="seo-faq section-pad" aria-labelledby="faq-title"><div><p className="eyebrow">{lang==='fr'?'EN PRATIQUE':'IN PRACTICE'}</p><h2 id="faq-title">{lang==='fr'?'Vos questions.':'Your questions.'}</h2></div><div>{faq[lang][product].map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}<a className="text-link" href={`/${lang}/guides/${product==='fresques'?'organiser-fresque':'preparer-installation'}`}>{guides[lang][product==='fresques'?1:2].title}<span>↗</span></a></div></section>}

@@ -3,7 +3,7 @@ export type ProductId = 'portal' | 'fresques' | 'magic-mirror';
 export const productIds: ProductId[] = ['portal','fresques','magic-mirror'];
 export const isLang = (v: string): v is Lang => v === 'fr' || v === 'en';
 export const isProduct = (v: string): v is ProductId => productIds.includes(v as ProductId);
-export const origin = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
+export const origin = 'https://obvious-experiences.com';
 export const copy = {
  fr: {
   experiences:'Les expériences', about:'Le trio', contact:'Organiser un événement', discover:'Découvrir l’expérience', back:'Toutes les expériences',
