@@ -22,5 +22,11 @@ export const muralExamples: MuralExample[] = [
     origin: {x: 2485, y: 1842, boxWidth: 1849, boxHeight: 908, width: 7172, height: 3709},
     alt: {fr: 'Fresque isométrique : une île, ses bâtiments, ses plages et un océan peuplé de bateaux et d’orques.', en: 'Isometric mural: an island with buildings and beaches, surrounded by boats and orcas.'},
   }},
-  {id: 'style-03', title: {fr: 'Univers 03', en: 'World 03'}, artwork: null},
+  {id: 'medieval', title: {fr: 'Univers médiéval', en: 'Medieval world'}, artwork: {
+    src: '/media/fresques/medieval-mural.webp',
+    preview: '/media/fresques/medieval-preview.webp',
+    // Source image located inside the 5798 × 3812 original export.
+    origin: {x: 1258, y: 1256, boxWidth: 1424, boxHeight: 848, width: 5798, height: 3812},
+    alt: {fr: 'Fresque médiévale : une tour de garde, un pont et une rivière traversent une forêt peuplée de chevaliers et d’animaux.', en: 'Medieval mural: a watchtower, a bridge and a river in a forest populated by knights and animals.'},
+  }},
 ];
