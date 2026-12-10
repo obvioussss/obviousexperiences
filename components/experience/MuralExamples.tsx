@@ -12,7 +12,7 @@ export function MuralExamples({lang}: {lang: Lang}) {
     <div className="portal-detail-intro">
       <p className="eyebrow">{fr ? 'GALERIE À EXPLORER' : 'EXPLORE THE GALLERY'}</p>
       <h2 className="display" id="mural-examples-title">{fr ? 'À chaque fresque, son univers.' : 'Each mural, its own world.'}</h2>
-      <p>{fr ? 'Ouvrez une fresque, zoomez et promenez-vous dans les détails de l’œuvre.' : 'Open a mural, zoom in and explore the details of the artwork.'}</p>
+      <p>{fr ? 'Ces fresques sont des exemples d’univers possibles. L’image de départ et la direction artistique sont imaginées avec vous pour votre événement. Ouvrez un exemple, zoomez et explorez ses détails.' : 'These murals are examples of possible creative worlds. The starting image and art direction are developed with you for your event. Open an example, zoom in and explore its details.'}</p>
     </div>
     <div className="mural-example-grid">{muralExamples.map((example, i) => <article className="mural-example" key={example.id}>
       <header><span className="mono">0{i + 1}</span><h3>{example.title[lang]}</h3></header>
