@@ -6,9 +6,9 @@ export function MirrorExamples({lang}: {lang: Lang}) {
   const fr = lang === 'fr';
   return <section id="mirror-examples" className="mirror-examples section-pad" aria-labelledby="mirror-examples-title">
     <div className="portal-detail-intro">
-      <p className="eyebrow">{fr ? 'EXEMPLES DE TRANSFORMATIONS' : 'TRANSFORMATION EXAMPLES'}</p>
+      <p className="eyebrow">{fr ? 'UNE EXPÉRIENCE, VOS STYLES' : 'ONE EXPERIENCE, YOUR STYLES'}</p>
       <h2 id="mirror-examples-title" className="display">{fr ? 'Changer de regard.' : 'A different perspective.'}</h2>
-      <p>{fr ? 'Toute l’image, les personnages principaux ou leurs costumes : choisissez ce que la technologie transforme.' : 'The whole image, the main characters or their costumes: choose what the technology transforms.'}</p>
+      <p>{fr ? 'Aquarelle, sculpture de marbre, pixel art, cinéma noir… 20 styles sont disponibles dans un même menu. Choisissez un point de départ, puis faites évoluer le prompt. Cette vidéo est un exemple illustratif.' : 'Watercolour, marble sculpture, pixel art, film noir… 20 styles are available in one menu. Choose a starting point, then make the prompt your own. This video is an illustrative example.'}</p>
     </div>
     <div className="mirror-example-grid">{mirrorExamples.map((example, i) => <article className="mirror-example" key={example.id}>
       <header><span className="mono">0{i+1}</span><h3>{example.title[lang]}</h3></header>
