@@ -124,18 +124,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .line-fallback{color:#777;opacity:.45;z-index:-3}.line-field{z-index:-2;opacity:0}.line-field[data-ready=true]{opacity:1}.arrival-lines{z-index:-1;fill:none;stroke:#b5b5ad;stroke-width:.65;vector-effect:non-scaling-stroke}
 .arrival-lines path,.arrival-lines circle{stroke-dasharray:1;stroke-dashoffset:1;animation:draw-arrival 2s cubic-bezier(.55,.1,.2,1) forwards}.arrival-lines path:nth-child(2){animation-delay:.45s;opacity:.6}.arrival-lines circle{animation-delay:1.6s}
 .shader-heading{position:absolute;top:clamp(58px,11svh,120px);left:var(--gutter);pointer-events:none}
-.shader-heading h1{font:600 clamp(76px,12vw,210px)/.95 Arial,Helvetica,sans-serif;letter-spacing:-.075em;margin:0}
+.shader-heading .hero-wordmark{font:600 clamp(76px,12vw,210px)/.95 Arial,Helvetica,sans-serif;letter-spacing:-.075em;margin:0}
 .shader-heading>span{display:block;text-align:right;margin-top:15px;font:12px/1 CoFo,monospace;letter-spacing:-.03em;animation:shader-title 1s .7s both}
 .shader-instructions{position:absolute;right:var(--gutter);top:34px;font-size:8px;color:#77776f;animation:shader-title 1s 1.3s both;pointer-events:none}
 .shader-bottom{position:absolute;left:var(--gutter);right:var(--gutter);bottom:38px;display:flex;justify-content:space-between;align-items:center;gap:24px;animation:shader-title 1s .8s both}
-.shader-bottom>p{font-size:15px;letter-spacing:-.03em}.shader-bottom>a{display:flex;align-items:center;gap:28px;font:10px/1.5 CoFo,monospace;padding:12px 0;border-bottom:1px solid #aaa}.shader-bottom>a>span{font:24px/1 Arial;transition:transform .3s}.shader-bottom>a:hover>span{transform:translateY(4px)}
+.shader-bottom>h1{font:500 17px/1.35 Arial,Helvetica,sans-serif;letter-spacing:-.03em;text-wrap:balance}.shader-bottom>a{display:flex;align-items:center;gap:28px;font:10px/1.5 CoFo,monospace;padding:12px 0;border-bottom:1px solid #aaa}.shader-bottom>a>span{font:24px/1 Arial;transition:transform .3s}.shader-bottom>a:hover>span{transform:translateY(4px)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @keyframes draw-arrival{to{stroke-dashoffset:0}}
 @keyframes shader-title{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:650px){.shader-hero{height:calc(100svh - 72px);min-height:560px}.shader-heading{top:76px}.shader-heading h1{font-size:14.3vw;letter-spacing:-.07em}.shader-heading>span{font-size:10px;margin-top:12px}.shader-instructions{top:30px;font-size:7px}.shader-bottom{bottom:30px;align-items:flex-start;flex-direction:column;gap:8px}.shader-bottom>p{font-size:14px}.shader-bottom>a{font-size:9px}.arrival-lines{stroke-width:.9}}
-@media(prefers-reduced-motion:reduce){.arrival-lines path,.arrival-lines circle{animation:none;stroke-dashoffset:0}.shader-heading h1,.shader-heading>span,.shader-instructions,.shader-bottom{animation:none}.shader-bottom>a>span{transition:none}}
+@media(max-width:650px){.shader-hero{height:calc(100svh - 72px);min-height:560px}.shader-heading{top:76px}.shader-heading .hero-wordmark{font-size:14.3vw;letter-spacing:-.07em}.shader-heading>span{font-size:10px;margin-top:12px}.shader-instructions{top:30px;font-size:7px}.shader-bottom{bottom:30px;align-items:flex-start;flex-direction:column;gap:8px}.shader-bottom>h1{font-size:14px}.shader-bottom>a{font-size:9px}.arrival-lines{stroke-width:.9}}
+@media(prefers-reduced-motion:reduce){.arrival-lines path,.arrival-lines circle{animation:none;stroke-dashoffset:0}.shader-heading .hero-wordmark,.shader-heading>span,.shader-instructions,.shader-bottom{animation:none}.shader-bottom>a>span{transition:none}}
 
-.shader-heading{pointer-events:auto;mix-blend-mode:difference;color:#fff;animation:shader-title 1.15s .3s both}.shader-heading h1{color:inherit}
+.shader-heading{pointer-events:auto;mix-blend-mode:difference;color:#fff;animation:shader-title 1.15s .3s both}.shader-heading .hero-wordmark{color:inherit}
 
 .shader-hero{user-select:none}
 
