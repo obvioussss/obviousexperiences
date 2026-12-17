@@ -4,7 +4,7 @@
 
 Le tableau de bord privé est accessible à /admin. Le code est conservé hors dépôt, dans la variable de production OBVIOUS_STATS_KEY. La session signée expire au bout de 12 heures. Remplacer la variable et redéployer pour invalider toutes les sessions. Le code est réservé à la personne chargée du suivi. Le rapport automatisé utilise le même secret en en-tête Authorization, jamais dans une URL.
 
-Le flux Google Analytics 4 de la propriété Obvious Experiences est G-ZDRK510PVL. Le rapport Google se consulte sur https://analytics.google.com/analytics/web/#/a112502875p570772551/reports/intelligenthome dans le compte OBVIOUS. Search Console utilise la propriété de domaine obvious-experiences.com de Pierre. Conserver son TXT de validation.
+Le flux Google Analytics 4 de la propriété Obvious Experiences est G-ZDRK510PVL. Le rapport Google se consulte sur https://analytics.google.com/analytics/web/#/a112502875p570772551/reports/intelligenthome dans le compte OBVIOUS. Pour Search Console, utiliser le profil Chrome Obvious. Le compte Google d’Obvious a validé directement la propriété de domaine obvious-experiences.com le 17 décembre 2026. Conserver le TXT de validation d’Obvious dans le DNS du domaine.
 
 Les tableaux Google et Obvious ont des méthodes de comptage distinctes. Ne jamais additionner leurs chiffres. La page Google et IA accepte l’export des requêtes Search Console en ZIP ou CSV dans le navigateur, pour les dates de l’export. Le rapport ne conserve aucune clé Google.
 
