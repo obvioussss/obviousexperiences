@@ -19,6 +19,16 @@ function load(entry) {
 const { compileEvent, confirmed, period, shift, dayOf, percentile, classify } = load('model');
 const { apply, drainBatch } = load('store');
 const { hasSession, check, sign } = load('access');
+test('one valid performance reading per metric and document, including zero and after tab restores', () => {
+  const { firstMeasurement } = load('browser');
+  const values = [];
+  const cls = firstMeasurement((v) => values.push(['CLS', v]));
+  const inp = firstMeasurement((v) => values.push(['INP', v]));
+  for (const value of [NaN, -1, 0, 0.1, 0.1, 0.2]) cls({ value });
+  for (const value of [Infinity, 75, 96, 89]) inp({ value });
+  firstMeasurement((v) => values.push(['CLS', v]))({ value: 0.01 });
+  assert.deepEqual(values, [['CLS', 0], ['INP', 75], ['CLS', 0.01]]);
+});
 test('a later opt-in enables the tag once with a clean URL and no automatic pageview', () => {
   const { runInNewContext } = require('node:vm');
   const js = buildSync({

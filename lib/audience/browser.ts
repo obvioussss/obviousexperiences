@@ -151,6 +151,16 @@ function startGoogle(ref: string) {
 }
 let current = '',
   vitals = false;
+// The same document can be hidden and restored repeatedly. Repeated samples
+// would give that document disproportionate weight in the daily percentiles.
+export function firstMeasurement(send: (value: number) => void) {
+  let recorded = false;
+  return ({ value }: { value: number }) => {
+    if (recorded || !Number.isFinite(value) || value < 0) return;
+    recorded = true;
+    send(value);
+  };
+}
 export function observe() {
   if (!allowed()) return;
   const path = location.pathname;
@@ -183,9 +193,9 @@ export function observe() {
     vitals = true;
     void import('web-vitals')
       .then(({ onLCP, onCLS, onINP }) => {
-        onLCP(({ value }) => record('LCP', { value }));
-        onCLS(({ value }) => record('CLS', { value }));
-        onINP(({ value }) => record('INP', { value }));
+        onLCP(firstMeasurement((value) => record('LCP', { value })));
+        onCLS(firstMeasurement((value) => record('CLS', { value })));
+        onINP(firstMeasurement((value) => record('INP', { value })));
       })
       .catch(() => {});
   }

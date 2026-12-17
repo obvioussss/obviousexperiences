@@ -225,7 +225,8 @@ function Speed({ a }: { a: Bucket }) {
       })}
       <p className="note">
         Mesures des navigateurs ayant accepté le suivi, par tranches de 100 ms pour le LCP, 20 ms pour l’INP
-        et 0,01 pour le CLS. L’INP nécessite une interaction. Un faible effectif appelle à la prudence.
+        et 0,01 pour le CLS. On conserve le premier relevé de chaque indicateur par chargement de page.
+        L’INP nécessite une interaction. Un faible effectif appelle à la prudence.
       </p>
       <div className="links">
         {['fr', 'en'].map((l) => (
