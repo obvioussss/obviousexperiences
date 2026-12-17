@@ -1,0 +1,21 @@
+# Audience du site
+
+## Lecture
+
+Le tableau de bord privé est accessible à /admin. Le code est conservé hors dépôt, dans la variable de production OBVIOUS_STATS_KEY. La session signée expire au bout de 12 heures. Remplacer la variable et redéployer pour invalider toutes les sessions. Le code est réservé à la personne chargée du suivi. Le rapport automatisé utilise le même secret en en-tête Authorization, jamais dans une URL.
+
+Le flux Google Analytics 4 de la propriété Obvious Experiences est G-ZDRK510PVL. Le rapport Google se consulte sur https://analytics.google.com/analytics/web/#/a112502875p570772551/reports/intelligenthome dans le compte OBVIOUS. Search Console utilise la propriété de domaine obvious-experiences.com de Pierre. Conserver son TXT de validation.
+
+Les tableaux Google et Obvious ont des méthodes de comptage distinctes. Ne jamais additionner leurs chiffres. La page Google et IA accepte l’export des requêtes Search Console en ZIP ou CSV dans le navigateur, pour les dates de l’export. Le rapport ne conserve aucune clé Google.
+
+## Ce qui est mesuré
+
+La statistique des visites ne commence qu’après acceptation. Le refus et le retrait sont disponibles en français et en anglais. Le cookie obv_stats mémorise le choix pendant 180 jours. Les repères obv_channel et obv_day contiennent un numéro de canal et une date, sans identifiant permanent. Les compteurs de visiteurs par jour s’additionnent sur les périodes. Une nouvelle visite démarre après 30 minutes sans chargement, en cas de nouvelle arrivée externe ou au changement de jour à Paris. Les sources IA sont des clics attribuables, sans hypothèse sur les visites directes. Les vidéos en lecture automatique sont incluses quand elles jouent à l’écran. Chaque vidéo compte une fois par affichage et par seuil. Des démarrages de demande peuvent n’aboutir que le lendemain. Toute différence entre démarrages et envois reste une estimation.
+
+Le flux GA4 reçoit page_view, video_start, video_half, video_90, form_start, enquiry_review, enquiry_error et generate_lead. Ce dernier suit une confirmation de l’API. Le compteur privé de demandes repose sur la confirmation des deux messages par le prestataire, avec dédoublonnage par empreinte de reçu. Les réponses et l’adresse du demandeur sont exclues des compteurs. Le site et l’envoi de demandes restent indépendants de la disponibilité de GA4 et du tableau de bord.
+
+## Fonctionnement
+
+L’API de collecte accepte un petit ensemble de valeurs et uniquement le domaine de production. Les statistiques sont traitées dans une file Vercel à Paris. Un regroupement intervient lors de la lecture authentifiée et quotidiennement par le planificateur Vercel avec CRON_SECRET. Le stockage privé Vercel Blob utilise BLOB_STORE_ID et OIDC. Le code ne stocke aucune clé Vercel. Les événements expirent sous trois jours. Les totaux quotidiens sont glissants sur 730 jours. Le tableau signale le retard de traitement ou les événements restant à agréger. Si la file refuse un envoi, une écriture conditionnelle directe est tentée. Les quotas Hobby restent applicables. Surveiller les opérations de stockage et l’état du planificateur dans Vercel.
+
+Pour tester en local, définir AUDIENCE_LOCAL=1 pendant la compilation et le démarrage, sans VERCEL, et deux clés de test indépendantes d’au moins 32 caractères. Les compteurs restent en mémoire, sans flux Google sur localhost. Les déploiements de prévisualisation ne collectent aucune donnée. Lancer npm test puis npm run build.

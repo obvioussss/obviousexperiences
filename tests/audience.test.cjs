@@ -1,0 +1,141 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { buildSync } = require('esbuild');
+const fs = require('node:fs');
+fs.mkdirSync('.sites-runtime/tests', { recursive: true });
+process.env.AUDIENCE_LOCAL = '1';
+delete process.env.VERCEL;
+function load(entry) {
+  const file = '.sites-runtime/tests/audience-' + entry + '.cjs';
+  buildSync({
+    entryPoints: ['lib/audience/' + entry + '.ts'],
+    platform: 'node',
+    bundle: true,
+    format: 'cjs',
+    outfile: file,
+  });
+  return require('../' + file);
+}
+const { compileEvent, confirmed, period, shift, dayOf, percentile, classify } = load('model');
+const { apply, drainBatch } = load('store');
+const { hasSession, check, sign } = load('access');
+const day = '2026-12-17';
+const view = {
+  action: 'view',
+  source: 'ChatGPT',
+  visit: true,
+  first: true,
+  device: 'mobile',
+  path: '/fr/portal',
+};
+test('collect only known events on 22 routes, reject form answers, raw URLs and forged confirmations', () => {
+  const e = compileEvent(view, 'FR', day);
+  assert.deepEqual(e, {
+    day,
+    keys: [
+      'views',
+      'path:/fr/portal',
+      'language:fr',
+      'visitors',
+      'visits',
+      'source:ChatGPT',
+      'device:mobile',
+      'country:FR',
+      'product',
+      'product:portal',
+    ],
+  });
+  for (const patch of [
+    { action: 'sent' },
+    { action: '__proto__' },
+    { path: '/admin' },
+    { path: '/fr/?email=test@example.org' },
+    { path: '/fr/customer' },
+    { contact: 'test@example.org' },
+    { source: 'x' },
+    { action: 'review' },
+    { device: 'unknown' },
+    { visit: false },
+  ])
+    assert.equal(compileEvent({ ...view, ...patch }, 'FR'), null);
+});
+test('Google, social, IA, campaign and unknown referrals stay distinct', () => {
+  assert.equal(classify('', 'chatgpt.com'), 'ChatGPT');
+  assert.equal(classify('www.google.fr', null), 'Google');
+  assert.equal(classify('gemini.google.com', null), 'Gemini');
+  assert.equal(classify('l.instagram.com', null), 'Instagram');
+  assert.equal(classify('sub.claude.ai', null), 'Claude');
+  assert.equal(classify('claude.ai.foo.net', null), 'Autre');
+  assert.equal(classify('', null), 'Direct');
+});
+test('only one confirmed request for multiple offers, no email contents retained', () => {
+  assert.deepEqual(confirmed(['fresques', 'portal', 'other'], 'fr', 'Google', day).keys, [
+    'sent',
+    'sentLang:fr',
+    'sentSource:Google',
+    'sent:portal',
+    'sent:fresques',
+  ]);
+});
+test('daily counting deduplicates redelivery and clips history', () => {
+  const e = { ...compileEvent(view, null, day), key: 'k' };
+  const db = { daily: { '2021-08-03': {} }, seen: { stale: '2025-01-02' }, latest: '', since: day };
+  apply(db, [e, e], day);
+  assert.equal(db.daily[day].views, 1);
+  assert.equal(db.daily[day]['country:ZZ'], 1);
+  assert.equal(db.daily['2021-08-03'], undefined);
+  assert.equal(db.seen.stale, undefined);
+  assert.equal(period(db.daily, day, 7).total.visits, 1);
+  assert.equal(period(db.daily, shift(day, -1), 7).total.visits, undefined);
+  assert.equal(dayOf(new Date('2026-06-03T22:30Z')), '2026-06-04');
+});
+test('batches acknowledge only after a successful archive write', async () => {
+  let received = 0,
+    saved = false;
+  const n = await drainBatch(
+    async (push) => {
+      if (received++ % 2 === 0) {
+        await push({});
+        assert.ok(saved);
+      }
+    },
+    async (entries) => {
+      assert.equal(entries.length, 8);
+      saved = true;
+    },
+  );
+  assert.equal(n, 8);
+  await assert.rejects(
+    drainBatch(
+      async (push) => await push({}),
+      async () => {
+        throw Error('storage');
+      },
+      3,
+    ),
+    /storage/,
+  );
+  assert.equal(
+    await drainBatch(
+      async () => undefined,
+      () => assert.fail(),
+    ),
+    0,
+  );
+});
+test('p75 measured in bands and no fake zeros without samples', () => {
+  assert.equal(percentile({}, 'CLS'), null);
+  assert.equal(percentile({ 'LCP:3': 2, 'LCP:4': 1, 'LCP:6': 1 }, 'LCP').value, 400);
+});
+test('private session denies missing secrets, alteration and expired signatures', () => {
+  const key = require('node:crypto').randomBytes(32).toString('hex');
+  delete process.env.OBVIOUS_STATS_KEY;
+  assert.equal(check(''), false);
+  process.env.OBVIOUS_STATS_KEY = key;
+  const request = (value) => ({ cookies: { get: () => ({ value }) } });
+  const valid = sign(Date.now() + 9000);
+  assert.equal(hasSession(request(valid)), true);
+  assert.equal(hasSession(request(valid + 'x')), false);
+  assert.equal(hasSession(request(sign(Date.now() - 10))), false);
+  assert.equal(check(key.slice(1)), false);
+});

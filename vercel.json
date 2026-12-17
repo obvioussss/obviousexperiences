@@ -1,1 +1,13 @@
-{"framework":"nextjs"}
+{
+  "framework": "nextjs",
+  "regions": ["cdg1"],
+  "crons": [{"path": "/api/admin/aggregate", "schedule": "15 3 * * *"}],
+  "headers": [
+    {"source": "/admin/:path*", "headers": [
+      {"key":"X-Robots-Tag","value":"noindex, nofollow"},
+      {"key":"X-Frame-Options","value":"DENY"},
+      {"key":"Referrer-Policy","value":"no-referrer"},
+      {"key":"Cache-Control","value":"private, no-store"}
+    ]}
+  ]
+}

@@ -65,3 +65,7 @@ Informations manquantes avant cas clients : nom autorisé, événement/date, exp
 - https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c
 
 robots.txt exprime des préférences ; ce n'est pas un contrôle d'accès ni une garantie contre les robots non conformes. OAI-SearchBot et GPTBot sont distincts. PerplexityBot est un robot de recherche. Claude-SearchBot est distinct de ClaudeBot. Google-Extended est bloqué pour l'usage IA contrôlé par ce jeton, Googlebot reste autorisé pour Search. Aucun llms.txt ajouté, aucune promesse de présence dans les modèles entraînés.
+
+## Mise à jour du 17 décembre 2026
+
+La propriété de domaine Google Search Console a été validée par DNS. Google a traité le sitemap et découvert 22 pages. Leur indexation reste à mesurer. La propriété Google Analytics 4 Obvious Experiences, le tableau de bord privé et leurs définitions figurent dans [le guide de mesure](../AUDIENCE.md). Les constats datés du 3 décembre décrivent l’état initial du projet.

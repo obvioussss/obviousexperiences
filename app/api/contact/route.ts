@@ -8,6 +8,7 @@ export async function POST(request:Request){
  const apiKey=process.env.RESEND_API_KEY;const from=process.env.CONTACT_FROM_EMAIL;if(!apiKey||!from)return Response.json({ok:false,code:'unavailable'},{status:503});
  const fr=data.language==='fr';
  const team='hello.obvious@gmail.com';
+ let receipt='';
  const emails=[
   {from,to:[team],reply_to:data.contact,subject:`${fr?'Demande de projet':'Project enquiry'} — ${data.name} | Obvious Experiences`,text:`${fr?'Nouvelle demande reçue via le formulaire du site. Vous pouvez répondre directement à cet email pour contacter la personne.':'New enquiry received through the website. Reply directly to this email to contact the requester.'}\n\n${formatEnquiry(data)}`},
   {from,to:[data.contact],reply_to:team,subject:fr?'Nous avons reçu votre demande — Obvious Experiences':'We have received your enquiry — Obvious Experiences',text:fr
@@ -24,6 +25,23 @@ export async function POST(request:Request){
    if(!response.ok)return Response.json({ok:false},{status:502});
    const result=await response.json() as {id?:string};
    if(typeof result.id!=='string'||!result.id)return Response.json({ok:false},{status:502});
+   if(!receipt)receipt=result.id;
+  }
+  // Do not change the result of a successful enquiry if analytics is unavailable.
+  const cookies=request.headers.get('cookie')||'';
+  if(/(?:^|; *)obv_stats=yes(?:;|$)/.test(cookies)&&process.env.VERCEL_ENV==='production'){
+   try{
+    const {after}=await import('next/server');
+    const chosen=[...data.experiences],language=data.language;
+    const channel=Number(cookies.match(/(?:^|; *)obv_channel=(\d{1,2})(?:;|$)/)?.[1]??-1);
+    after(async()=>{
+     try{
+      const {confirmed,sources}=await import('@/lib/audience/model');
+      const {collect}=await import('@/lib/audience/store');
+      await collect(confirmed(chosen,language,sources[channel]),receipt);
+     }catch{console.warn('Enquiry counter unavailable')}
+    });
+   }catch{/* The mail provider has already confirmed both deliveries. */}
   }
   return Response.json({ok:true});
  }catch{return Response.json({ok:false},{status:502})}
