@@ -99,7 +99,8 @@ export function preference(accept: boolean) {
   try {
     write('obv_stats', accept ? 'yes' : 'no', 15552000);
     if (!accept) {
-      state()['ga-disable-G-ZDRK510PVL'] = true;
+      // Only stop a loaded tag. A first refusal must not disable later consent.
+      if (state().gtag) state()['ga-disable-G-ZDRK510PVL'] = true;
       for (const name of ['obv_day', 'obv_channel', '_ga', '_ga_' + ga.slice(2)]) {
         write(name, '', 0);
         if (name.startsWith('_ga'))
@@ -127,13 +128,17 @@ function startGoogle(ref: string) {
     ad_user_data: 'denied',
     analytics_storage: 'granted',
   });
-  w.gtag('js', new Date());
-  w.gtag('config', ga, {
+  const defaults = {
     send_page_view: false,
     page_location: location.origin + location.pathname,
     page_referrer: ref,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
+  };
+  w.gtag('set', defaults);
+  w.gtag('js', new Date());
+  w.gtag('config', ga, {
+    ...defaults,
     cookie_expires: 15552000,
     cookie_update: false,
     cookie_flags: 'SameSite=Lax;Secure',
