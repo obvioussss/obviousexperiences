@@ -17,7 +17,7 @@ function load(entry) {
   return require('../' + file);
 }
 const { compileEvent, confirmed, period, shift, dayOf, percentile, classify } = load('model');
-const { apply, drainBatch } = load('store');
+const { apply, drainBatch, writeBatch } = load('store');
 const { hasSession, check, sign } = load('access');
 test('one valid performance reading per metric and document, including zero and after tab restores', () => {
   const { firstMeasurement } = load('browser');
@@ -146,6 +146,34 @@ test('daily counting deduplicates redelivery and clips history', () => {
   assert.equal(period(db.daily, day, 7).total.visits, 1);
   assert.equal(period(db.daily, shift(day, -1), 7).total.visits, undefined);
   assert.equal(dayOf(new Date('2026-06-03T22:30Z')), '2026-06-04');
+});
+test('storage writes use the original version, refresh after conflict and deduplicate on redelivery', async () => {
+  const date = dayOf();
+  let state = { daily: { [date]: { visits: 1 } }, seen: {}, since: date, latest: '' };
+  let calls = 0, version = '"storage-v1"';
+  const io = {
+    head: async () => ({ etag: version }),
+    get: async (_, opts) => {
+      assert.equal(opts.useCache, false);
+      return { statusCode: 200, stream: JSON.stringify(state), blob: { etag: 'W/"compressed"' } };
+    },
+    put: async (_, value, opts) => {
+      assert.equal(opts.ifMatch, version);
+      assert.equal(opts.allowOverwrite, true);
+      assert.equal(opts.access, 'private');
+      if (++calls === 1) {
+        state.daily[date].visits++;
+        version = '"storage-v2"';
+        throw Error('Precondition failed');
+      }
+      state = JSON.parse(value);
+    },
+  };
+  const batch = [{ day: date, keys: ['visits'], key: 'new-request' }];
+  await writeBatch(batch, io);
+  await writeBatch(batch, io);
+  assert.equal(state.daily[date].visits, 3);
+  assert.equal(calls, 2);
 });
 test('batches acknowledge only after a successful archive write', async () => {
   let received = 0,

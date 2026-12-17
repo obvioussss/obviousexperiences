@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { get, put } from '@vercel/blob';
+import { BlobNotFoundError, get, head, put } from '@vercel/blob';
 import { PollingQueueClient } from '@vercel/queue';
 import { active, local } from './access';
 import { dayOf, shift, type Count, type Stats } from './model';
@@ -28,30 +28,46 @@ export function apply(db: Archive, entries: Entry[], today = dayOf()) {
   }
   return db;
 }
-async function load() {
-  if (local) return { state: (dev.obviousFixture ??= empty()), etag: '' };
-  const current = await get(filename, { access: 'private', useCache: false });
-  if (!current) return { state: empty(), etag: '' };
+async function load(read = get) {
+  const current = await read(filename, {
+    access: 'private',
+    useCache: false,
+    headers: { 'Accept-Encoding': 'identity' },
+  });
+  if (!current) return null;
   if (current.statusCode !== 200) throw Error('Storage unavailable');
   const state = (await new Response(current.stream).json()) as Archive;
   if (!state.daily || !state.seen) throw Error('Invalid archive');
-  return { state, etag: current.blob.etag };
+  return state;
 }
 async function commit(entries: Entry[]) {
   if (local) {
     apply((dev.obviousFixture ??= empty()), entries);
     return;
   }
+  return writeBatch(entries);
+}
+// Read the storage validator *before* reading the latest bytes. The ETag of
+// a compressed HTTP representation isn't necessarily the storage ETag.
+// If another writer commits during either read, ifMatch rejects our write.
+export async function writeBatch(entries: Entry[], io = { head, get, put }) {
   for (let i = 0; i < 4; i++) {
-    const { state, etag } = await load();
-    const data = apply(state, entries);
     try {
-      await put(filename, JSON.stringify(data), {
+      const meta = await io.head(filename).catch((err: unknown) => {
+        if (err instanceof BlobNotFoundError) return null;
+        throw err;
+      });
+      if (meta && !meta.etag) throw Error('Missing storage ETag');
+      const state = meta ? await load(io.get) : empty();
+      if (!state) throw Error('Archive changed during read: conflict');
+      if (entries.every((entry) => state.seen[entry.key])) return;
+      const data = apply(state, entries);
+      await io.put(filename, JSON.stringify(data), {
         access: 'private',
         contentType: 'application/json',
         addRandomSuffix: false,
-        allowOverwrite: !!etag,
-        ...(etag ? { ifMatch: etag } : {}),
+        allowOverwrite: !!meta,
+        ...(meta ? { ifMatch: meta.etag } : {}),
       });
       return;
     } catch (err) {
@@ -130,11 +146,19 @@ export async function report(cron = false): Promise<Stats> {
     delayed = false;
   try {
     pending = await drain(cron ? 45 : 9);
-  } catch {
+  } catch (error) {
     delayed = true;
+    // Restrict logs to a fixed error category. Never log access tokens or data.
+    const message = error instanceof Error ? error.message : '';
+    const category = /etag|precondition|already exists|conflict/i.test(message)
+      ? 'version'
+      : /collection temporarily delayed/i.test(message)
+        ? 'queue'
+        : /access|permission|forbidden|unauthorized/i.test(message)
+          ? 'access'
+          : 'storage';
+    console.warn('Audience aggregation delayed', category);
   }
-  const {
-    state: { daily, since, latest },
-  } = await load();
+  const { daily, since, latest } = (local ? dev.obviousFixture : await load()) ?? empty();
   return { daily, since, latest, pending, delayed };
 }
