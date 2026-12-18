@@ -155,6 +155,82 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .arrival-marker circle{stroke-dasharray:1;stroke-dashoffset:1;animation:draw-arrival 2s 1.6s cubic-bezier(.55,.1,.2,1) forwards}
 @media(prefers-reduced-motion:reduce){.arrival-marker circle{animation:none;stroke-dashoffset:0}}
 
+/* On phones, the language switch and arrow share one column. Anchor the
+   drawing to those controls instead of stretching the desktop SVG. */
+@media(max-width:767px){
+  .home-navigation,.shader-hero{
+    --rail:12px;
+    --language-width:44px;
+    --nav-height:72px;
+  }
+  .site-header.home-navigation{height:var(--nav-height);margin-inline:var(--rail)}
+  .home-navigation nav{gap:4px}
+  .home-navigation .language{
+    display:grid;
+    place-items:center;
+    width:var(--language-width);
+    min-height:44px;
+    padding:0;
+    border:0;
+  }
+  .home-navigation .mobile-menu summary{padding:15px 12px}
+  .home-navigation .mobile-menu>div{top:var(--nav-height);left:0;right:0}
+  .home-navigation:has(details[open]) :is(summary,.language){box-shadow:none}
+
+  .shader-hero{
+    min-height:560px;
+    --edge:max(20px,env(safe-area-inset-bottom,0px));
+    --column:calc(var(--rail) + var(--language-width));
+    --row:max(calc(var(--edge) + 144px),20svh);
+    --rule:linear-gradient(var(--line) 0 0);
+    --guide:linear-gradient(#deded8 0 0);
+  }
+  .arrival-lines{display:none}
+  .shader-hero::before,.shader-hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+  }
+  .shader-hero::before{
+    background:
+      var(--rule) left var(--rail) top / 1px calc(100% - var(--edge)) no-repeat,
+      var(--guide) right var(--column) top / 1px 100% no-repeat,
+      var(--rule) right var(--rail) bottom / 1px calc(100% - var(--nav-height)) no-repeat;
+  }
+  .shader-hero::after{
+    background:
+      var(--rule) left top var(--nav-height) / calc(100% - var(--rail)) 1px no-repeat,
+      var(--guide) left bottom var(--row) / 100% 1px no-repeat,
+      var(--rule) right bottom var(--edge) / calc(100% - var(--rail)) 1px no-repeat;
+  }
+  .arrival-marker{
+    left:calc(100% - var(--column) - .5px);
+    top:calc(100% - var(--row) - .5px);
+  }
+  /* Allow for the width of “Experiences” (5.13em with its letter spacing). */
+  .shader-heading .hero-wordmark{
+    font-size:min(15vw,calc((100vw - var(--column) - var(--gutter) - 16px) / 5.13));
+  }
+  .shader-bottom{
+    right:var(--rail);
+    bottom:calc(var(--edge) + 8px);
+    align-items:flex-start;
+    flex-direction:column;
+    gap:8px;
+  }
+  .shader-bottom>h1{font-size:14px;max-width:calc(100% - var(--language-width) - 12px)}
+  .shader-bottom>a{width:100%;justify-content:space-between;gap:8px;border-bottom:0;font-size:10px}
+  .shader-bottom>a>span{flex:none;width:var(--language-width);text-align:center}
+}
+@media(max-width:767px) and (prefers-reduced-motion:no-preference){
+  .shader-hero::before,.shader-hero::after{animation:draw-mobile-lines 2s cubic-bezier(.55,.1,.2,1) backwards}
+  .shader-hero::before{--start-clip:inset(0 0 100% 0)}
+  .shader-hero::after{--start-clip:inset(0 100% 0 0);animation-delay:.2s}
+  @keyframes draw-mobile-lines{from{clip-path:var(--start-clip)}to{clip-path:inset(0)}}
+}
+
 html:has(.shader-hero){scroll-padding-top:24px}
 #experiences .section-intro.reveal-target{transform:none}
 
